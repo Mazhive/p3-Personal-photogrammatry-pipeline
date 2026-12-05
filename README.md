@@ -116,9 +116,10 @@ server:
 https://bit.ly/4BjW9mF
 ```
 
-Download the asset files from the ownCloud folder and place them in the local
-project directory with the same filenames. The small `.md5` checksum pointer
-files are included in the repository and do not need to be downloaded again:
+The launcher downloads missing asset archives automatically from the ownCloud
+source configured in `config.ini`. Existing local archives are reused and are
+not downloaded again. The small `.md5` checksum pointer files are included in
+the repository:
 
 ```text
 P3.Personal.photogrammatry.pipeline/
@@ -127,10 +128,9 @@ P3.Personal.photogrammatry.pipeline/
     └── checksum pointer files (*.md5)  # stored in the repository
 ```
 
-At startup, the launcher downloads missing assets automatically from the
-ownCloud source configured in `config.ini`. Existing local files are reused
-and are not downloaded again. Every downloaded file is checked using its MD5
-pointer before the normal restoration process continues.
+At startup, every downloaded archive is checked using its MD5 pointer before
+the normal restoration process continues. After all required archives are
+available, the launcher restores the runtime files automatically.
 
 To use another ownCloud share, change this setting:
 
