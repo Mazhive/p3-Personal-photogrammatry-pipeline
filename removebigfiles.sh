@@ -1,6 +1,7 @@
 #!/bin/bash
 
 rm ./lib/libgraphblas.so.8.2.1 
+rm ./lib/libnvrtc.so.12.1.105
 rm ./lib/libcublasLt.so.12.1.3.1 
 rm ./lib/libcublas.so.12.1.3.1 
 rm ./lib/libcusolver.so.11.4.5.107 
