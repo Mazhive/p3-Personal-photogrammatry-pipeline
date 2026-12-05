@@ -132,6 +132,28 @@ At startup, every downloaded archive is checked using its MD5 pointer before
 the normal restoration process continues. After all required archives are
 available, the launcher restores the runtime files automatically.
 
+Each archive normally needs to be downloaded only once. It remains cached in
+`assets_compressed/` and is reused on later runs. If an extracted runtime file
+is removed, the launcher restores it from the cached archive without downloading
+it again. An archive is downloaded again only when its cached copy is also
+removed.
+
+On a second run, the launcher checks the restored files first. When all runtime
+files are already present, it skips archive checks, downloads and decompression
+and starts much faster. If `removebigfiles.sh` removed the restored files, the
+launcher uses the cached archives and only restores them; it downloads again
+only when the corresponding archive is missing.
+
+The asset cache and fast-start checks are compatible with both Linux and
+Windows. The `removebigfiles.sh` cleanup script is intended for Linux and
+macOS; use `removebigfiles.py` on Windows instead.
+
+The complete runtime download is approximately 986 MB across 22 files. The
+download time depends on the connection speed: approximately 3–4 minutes at
+5 MB/s, 5–6 minutes at 3 MB/s, 8–9 minutes at 2 MB/s, or 16–17 minutes at
+1 MB/s. At the observed speed of about 4 MB/s, expect roughly 4 minutes for
+downloads only.
+
 To use another ownCloud share, change this setting:
 
 ```ini
@@ -211,9 +233,31 @@ In the **Setup** tab, select or enter:
 
 The GUI stores these paths and the last-used settings in `config.ini`.
 
-The included `config.ini` uses example paths. Update `p` and `ph` for your
-computer before starting a job. Do not publish personal absolute paths or
-project data in a public repository.
+The included `config.ini` uses example paths. In the GUI, normally only these
+two fields need to be changed for your computer:
+
+- **Photos**: directory containing the source photographs;
+- **Cache**: Meshroom cache directory containing the `.sfm` or `.abc` files.
+
+The GUI stores these two fields in `config.ini` using the following keys:
+
+```ini
+p = ./example_data/meshroom_project  # Cache
+ph = ./example_data/photos           # Photos
+```
+
+The `mvs`, `av_b` and `av_l` paths point to the application files included in
+this project and normally should not be changed:
+
+```ini
+mvs = ./openmvs_bin
+av_b = ./alicevision_bin
+av_l = ./lib
+```
+
+Only change **Photos** and **Cache** in the GUI. Keep the application paths
+unchanged unless the complete installation layout has been moved or replaced.
+Do not publish personal absolute paths or project data in a public repository.
 
 ## Select and run a project
 

@@ -18,6 +18,7 @@ from urllib.request import Request, urlopen
 # Importeer de eigen modules
 import md5sum
 import xz
+import asset_cache
 
 logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 
@@ -205,6 +206,11 @@ def ensure_compressed_assets():
     if not AUTO_DOWNLOAD_ASSETS:
         return True
 
+    pending = set(asset_cache.pending_assets(ASSETS))
+    if not pending:
+        logging.info("✅ All runtime assets are already restored; skipping archive checks.")
+        return True
+
     required = []
     seen = set()
 
@@ -214,6 +220,8 @@ def ensure_compressed_assets():
             required.append(filename)
 
     for name, config in ASSETS.items():
+        if name not in pending:
+            continue
         if config["prefix"]:
             for filename in REMOTE_CHUNKS.get(config["prefix"], []):
                 add_required(filename)
