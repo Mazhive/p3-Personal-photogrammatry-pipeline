@@ -1,0 +1,25 @@
+{
+  "thread_slider": "Sets the number of CPU threads the engine uses.\n\n- Advice: Use 85% of your total cores for maximum stability.\n- Note: More threads speed up the process but significantly increase RAM pressure.\n- TIP: Running out of RAM in the VM? Quickly create a temporary swap on your NVMe:\n  sudo fallocate -l 16G /mnt/nvme/swapfile\n  sudo mkswap /mnt/nvme/swapfile\n  sudo swapon /mnt/nvme/swapfile",
+  
+  "res_slider": "Densify Resolution Level (0-3).\n\n- 0: Maximum quality (uses full image resolution). Extremely RAM intensive!\n- 1: Half resolution. Good balance between detail and speed.\n- 2-3: Lower resolution for quick previews or large environments.\n- TIP: If Step 4 (Densify) crashes with 'OOM', lower this level or increase your swap file on the NVMe.",
+  
+  "spur_slider": "Remove 'Spurious Points' (noise).\n\n- Lower values keep more small detail clouds.\n- Higher values more aggressively filter out floating noise and artifacts.\n- Use a higher value if your model has many 'floating speckles'.",
+  
+  "hole_slider": "Close holes in the mesh.\n\n- Determines how persistently the engine tries to bridge gaps in the geometry.\n- Higher values make the mesh 'watertight', but too high values can create unrealistic surfaces between separate objects.",
+  
+  "dec_recon_slider": "Decimate Reconstruction Percentage.\n\n- Reduces the polygon count immediately after the initial reconstruction.\n- 100 keeps everything (heavy file), 70 is a good starting point for a workable mesh without much detail loss.",
+  
+  "ref_check": "Enable 'Mesh Refinement'.\n\n- Adds an extra pass that pulls the mesh tighter around the point cloud.\n- Essential for sharp edges and fine details, but requires extra processing time.",
+  
+  "ref_scales_slider": "Number of Refinement Scales.\n\n- Determines how many times the refinement pass is repeated at different scale levels.\n- More scales = a smoother and more accurate result, but significantly increases calculation time.",
+  
+  "dec_refine_slider": "Decimate Refinement Percentage.\n\n- Simplifies the mesh after the refinement pass.\n- Use a lower value (e.g., 50) to keep a detailed model manageable for export to Blender or 3D printers.",
+  
+  "roi_off_check": "Disable Region of Interest (ROI).\n\n- ROI ON: Focuses only on the center of the scan. Saves an enormous amount of RAM and calculation time.\n- ROI OFF: Attempts to reconstruct the entire background and environment. Only recommended for very small datasets or systems with massive amounts of RAM.",
+  
+  "roi_border_slider": "ROI Border Width.\n\n- Determines how wide the circle around your object is drawn.\n- A value of 0.6 is standard; lower makes the focus tighter, higher includes more of the surroundings.",
+  
+  "fusion_slider": "Number of views for Dense Reconstruction.\n\n- Determines how many overlapping photos are needed to validate a point.\n- More views (e.g., 5-8) result in less noise but require more time and RAM.\n- 3-4 is optimal for most scans.",
+  
+  "pinhole": "Camera Model Normalization.\n\n- PINHOLE: Converts all different camera settings to a universal model.\n- This is necessary for a stable transfer from AliceVision (Step 1) to OpenMVS (Steps 3-5)."
+}

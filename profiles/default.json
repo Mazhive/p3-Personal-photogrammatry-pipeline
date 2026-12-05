@@ -1,0 +1,17 @@
+{
+    "name": "Default",
+    "settings": {
+        "pinhole": true,
+        "threads": 12,
+        "densify_res": 3,
+        "remove_spurs": 3,
+        "close_hole": 45,
+        "decimate_recon": 100,
+        "roi_enabled": false,
+        "roi_value": 6,
+        "fusion_views": 3,
+        "refine_steps": true,
+        "refine_scale": 1,
+        "decimate_final": 50
+    }
+}

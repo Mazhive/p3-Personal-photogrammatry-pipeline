@@ -1,0 +1,6 @@
+PyQt6
+PyOpenGL
+PyOpenGL_accelerate
+numpy
+psutil
+docker

@@ -1,0 +1,16 @@
+# Generated photogrammetry projects and outputs
+projects/*
+!projects/.gitkeep
+
+# Compressed runtime assets are hosted externally on ownCloud
+assets_compressed/*
+!assets_compressed/.gitkeep
+!assets_compressed/*.md5
+assets_compressed.bak/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Local runtime logs
+*.log
