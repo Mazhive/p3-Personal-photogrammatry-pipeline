@@ -41,6 +41,7 @@ ASSETS = {
         "dest": LIB_DIR,
         "prefix": None,
         "verify_restored_md5": True,
+        "expected_md5": "7a6bda9cb8ebca2473fbe9d76d5872a6",
     },
     "libgraphblas.so.8.2.1": {"dest": LIB_DIR, "prefix": None},
     "fcn_resnet50.onnx": {"dest": SHARE_DIR, "prefix": "fcn_resnet50_"},
@@ -301,11 +302,22 @@ def restore_asset(name, config):
         try:
             # Use the xz module for native decompression
             if _run_with_spinner(f"Decompressing {name}", xz.decompress, temp_xz, target_path):
-                if config.get("verify_restored_md5") and not md5sum.verify(target_path):
-                    logging.error(f"   ❌ MD5 verification failed for restored library: {name}")
-                    if os.path.exists(target_path):
-                        os.remove(target_path)
-                    return False
+                expected_md5 = config.get("expected_md5")
+                if config.get("verify_restored_md5"):
+                    restored_md5 = _md5(target_path)
+                    valid_md5 = (
+                        restored_md5 == expected_md5
+                        if expected_md5
+                        else md5sum.verify(target_path)
+                    )
+                    if not valid_md5:
+                        logging.error(
+                            f"   ❌ MD5 verification failed for restored library: {name} "
+                            f"(got {restored_md5}, expected {expected_md5})"
+                        )
+                        if os.path.exists(target_path):
+                            os.remove(target_path)
+                        return False
                 if config["prefix"] and os.path.exists(temp_xz):
                     os.remove(temp_xz)
                 logging.info(f"   ✅ {name} restored successfully.")
