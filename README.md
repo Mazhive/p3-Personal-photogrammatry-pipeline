@@ -160,6 +160,13 @@ Large runtime files may be stored as compressed chunks in
 4. creates the required library links;
 5. starts the application.
 
+The CUDA runtime compiler library `libnvrtc.so.12.1.105` is also stored as
+`libnvrtc.so.12.1.105.xz` in ownCloud because the uncompressed library is too
+large for normal GitHub distribution. Its compressed and restored MD5 pointer
+files are kept in `assets_compressed/`. The launcher downloads and verifies the
+archive, restores the library into `lib/`, verifies the restored library, and
+recreates the `libnvrtc.so.12` symlink.
+
 Do not rename or remove the compressed chunks or their `.md5` files unless you
 also update the asset setup in `start.py`.
 

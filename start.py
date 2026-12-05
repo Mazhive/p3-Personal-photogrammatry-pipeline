@@ -37,6 +37,11 @@ ASSET_SOURCE_URL = _config.get(
 AUTO_DOWNLOAD_ASSETS = _config.getboolean("ASSET_SOURCE", "auto_download", fallback=True)
 
 ASSETS = {
+    "libnvrtc.so.12.1.105": {
+        "dest": LIB_DIR,
+        "prefix": None,
+        "verify_restored_md5": True,
+    },
     "libgraphblas.so.8.2.1": {"dest": LIB_DIR, "prefix": None},
     "fcn_resnet50.onnx": {"dest": SHARE_DIR, "prefix": "fcn_resnet50_"},
     "sphereDetection_Mask-RCNN.onnx": {"dest": SHARE_DIR, "prefix": "sphereDetect_"},
@@ -66,6 +71,7 @@ REMOTE_CHUNKS = {
 }
 
 SINGLE_FILE_ASSETS = {
+    "libnvrtc.so.12.1.105": "libnvrtc.so.12.1.105.xz",
     "libgraphblas.so.8.2.1": "libgraphblas.so.8.2.1.xz",
     "libcublas.so.12.1.3.1": "libcublas.so.12.1.3.1.xz",
     "libcusolver.so.11.4.5.107": "libcusolver.so.11.4.5.107.xz",
@@ -295,6 +301,11 @@ def restore_asset(name, config):
         try:
             # Use the xz module for native decompression
             if _run_with_spinner(f"Decompressing {name}", xz.decompress, temp_xz, target_path):
+                if config.get("verify_restored_md5") and not md5sum.verify(target_path):
+                    logging.error(f"   ❌ MD5 verification failed for restored library: {name}")
+                    if os.path.exists(target_path):
+                        os.remove(target_path)
+                    return False
                 if config["prefix"] and os.path.exists(temp_xz):
                     os.remove(temp_xz)
                 logging.info(f"   ✅ {name} restored successfully.")
